@@ -1,121 +1,178 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-container">
 
-      <div className="ticks"></div>
+      {/* Sidebar */}
+      <aside className="sidebar">
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="brand">
+          <div className="brand-logo">P</div>
+          <h2>PlaceTrack</h2>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="sidebar-menu">
+          <p className="menu-heading">MENU</p>
+
+          <a href="#" className="nav-link active">
+            <span>▦</span> Dashboard
+          </a>
+
+          <a href="#" className="nav-link">
+            <span>⌘</span> DSA Tracker
+          </a>
+
+          <a href="#" className="nav-link">
+            <span>▤</span> Job Applications
+          </a>
+
+          <a href="#" className="nav-link">
+            <span>◎</span> Interview Prep
+          </a>
+
+          <a href="#" className="nav-link">
+            <span>▣</span> My Resumes
+          </a>
+        </div>
+
+        <div className="sidebar-bottom">
+          <p className="menu-heading">ACCOUNT</p>
+          <a href="#" className="nav-link">
+            <span>⚙</span> Settings
+          </a>
+        </div>
+
+        <div className="profile">
+          <div className="profile-avatar">U</div>
+          <div>
+            <h4>My Profile</h4>
+            <p>Student Account</p>
+          </div>
+        </div>
+
+      </aside>
+
+      {/* Main Content */}
+      <main className="main-content">
+
+        {/* Top Header */}
+        <header className="topbar">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Track your placement preparation journey.</p>
+          </div>
+
+          <div className="topbar-right">
+            <span className="notification">♧</span>
+            <div className="top-avatar">U</div>
+          </div>
+        </header>
+
+        {/* Welcome Section */}
+        <section className="welcome-section">
+          <div>
+            <p className="welcome-label">YOUR PLACEMENT JOURNEY</p>
+            <h1>Welcome back! 👋</h1>
+            <p>
+              Stay consistent, keep learning, and get closer to your dream job.
+            </p>
+          </div>
+
+          <div className="welcome-icon">🎯</div>
+        </section>
+
+        {/* Statistics */}
+        <section className="stats-grid">
+
+          <div className="stat-card">
+            <div className="stat-icon purple">⌘</div>
+            <p>Problems Solved</p>
+            <h2>0</h2>
+            <span>Start your DSA journey</span>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon blue">▤</div>
+            <p>Applications</p>
+            <h2>0</h2>
+            <span>Track your job applications</span>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon orange">◎</div>
+            <p>Interviews</p>
+            <h2>0</h2>
+            <span>Prepare for opportunities</span>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon green">◷</div>
+            <p>Preparation Progress</p>
+            <h2>0%</h2>
+            <span>Your journey starts here</span>
+          </div>
+
+        </section>
+
+        {/* Lower Dashboard */}
+        <section className="dashboard-grid">
+
+          <div className="dashboard-card">
+            <div className="card-heading">
+              <div>
+                <h3>DSA Progress</h3>
+                <p>Your problem-solving activity</p>
+              </div>
+              <span className="card-badge">Overview</span>
+            </div>
+
+            <div className="empty-state">
+              <div className="empty-icon">⌘</div>
+              <h4>No problems tracked yet</h4>
+              <p>Start solving problems and track your progress here.</p>
+            </div>
+          </div>
+
+          <div className="dashboard-card">
+            <div className="card-heading">
+              <div>
+                <h3>Job Applications</h3>
+                <p>Your application activity</p>
+              </div>
+              <span className="card-badge">Overview</span>
+            </div>
+
+            <div className="empty-state">
+              <div className="empty-icon">▤</div>
+              <h4>No applications yet</h4>
+              <p>Add your first job application to get started.</p>
+            </div>
+          </div>
+
+        </section>
+
+        {/* Recent Activity */}
+        <section className="dashboard-card recent-activity">
+          <div className="card-heading">
+            <div>
+              <h3>Recent Activity</h3>
+              <p>Your latest placement preparation updates</p>
+            </div>
+          </div>
+
+          <div className="activity-empty">
+            No recent activity to display.
+          </div>
+        </section>
+
+        <footer className="footer">
+          PlaceTrack © 2026. Built for your placement journey.
+        </footer>
+
+      </main>
+    </div>
   )
 }
 
