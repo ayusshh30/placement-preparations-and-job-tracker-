@@ -1,7 +1,19 @@
-
+import { useEffect, useState } from 'react'
 import './App.css'
 
+
 function App() {
+  const [backendStatus, setBackendStatus] = useState('Checking...')
+
+useEffect(() => {
+  fetch('http://localhost:8080/api/health')
+    .then((response) => {
+      if (!response.ok) throw new Error('API request failed')
+      return response.text()
+    })
+    .then(() => setBackendStatus('Connected'))
+    .catch(() => setBackendStatus('Unavailable'))
+}, [])
   return (
     <div className="app-container">
 
@@ -65,6 +77,7 @@ function App() {
           </div>
 
           <div className="topbar-right">
+            <span>Backend: {backendStatus}</span>
             <span className="notification">♧</span>
             <div className="top-avatar">U</div>
           </div>
